@@ -1,0 +1,4 @@
+fwae_cmsac_2026/data/parquet/*.parquet
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
