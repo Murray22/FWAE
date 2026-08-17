@@ -105,7 +105,7 @@ We employ a **LightGBM binary classifier** (Ke et al., 2017) utilizing leaf-wise
 
 The spatial baseline achieves AUC-ROC of 0.5776 — near chance. A static coordinate at the moment of receipt carries almost no predictive signal because the ball has not yet been carried and the same location can precede vastly different defensive engagements depending on how the possession arrived. The Macro Trajectory and Micro Arrival families deliver a +0.1993 improvement, reaching 0.7769 in the production model.
 
-**[FIGURE 1: Calibration reliability curve — Phase 2 Big 5 model.]**
+*Calibration reliability curve: not included in this draft. Reproducible via `FWAE_Reproduction_Notebook.ipynb` Section 4, which computes and plots this directly from the trained model in the repository.*
 
 ### 6.2 A Football Finding: Arrival Geometry Outranks Location
 
@@ -124,7 +124,7 @@ The spatial baseline achieves AUC-ROC of 0.5776 — near chance. A static coordi
 | 9 | `game_time_seconds` | 0.1081 | Contextual |
 | 10 | `is_recovery` | 0.1049 | Contextual |
 
-**[FIGURE 2: SHAP beeswarm summary plot — Big 5 model.]**
+*SHAP beeswarm summary plot: not included in this draft. Reproducible via `FWAE_Reproduction_Notebook.ipynb` Section 5, which computes SHAP values from the trained model against the held-out test set and plots the full distribution behind Table 3.*
 
 The headline finding from Table 3 is not about feature engineering — it is about football. **The geometry of how the ball arrives determines foul probability more reliably than where it arrives.** `arrival_vector_angle` is the single strongest predictor at mean |SHAP| = 0.311, outranking `distance_to_goal` (0.165) and `location_x` (0.163) by a substantial margin. This means that the angle of the ball's delivery relative to the receiver's position is more informative than the player's coordinates on the pitch.
 
@@ -138,7 +138,7 @@ Ball Recovery events (9.23% of carrier events) show different SHAP structure —
 
 The uncalibrated model projected foul probabilities that overstated risk in the highest-confidence bins relative to the empirical rate. Isotonic Regression corrected these outputs, producing a held-out Brier Score of 0.0192. Evaluated across the full dataset (36,972 actual fouls, ~37,024 expected), the global A/E ratio is 0.9986.
 
-**[FIGURE 3: 12-zone spatial calibration heatmap.]**
+*12-zone spatial calibration heatmap: not included in this draft. Reproducible via `FWAE_Reproduction_Notebook.ipynb` Section 4, which computes the zone-level A/E ratio breakdown behind this section's calibration claim.*
 
 ### 6.4 FWAE Production Leaderboard
 
@@ -163,7 +163,7 @@ The uncalibrated model projected foul probabilities that overstated risk in the 
 
 The leaderboard demonstrates strong face validity across all five leagues. Neymar, Cuadrado, Hetemaj, and Success — players across different tactical systems recognized for winning contact — appear with robust CI bounds. Match-level bootstrap resampling (1,000 iterations) confirms that 18 of the top 20 results are statistically distinguishable from zero, with the two exceptions attributable to limited minutes rather than model instability.
 
-**[FIGURE 4: Top 20 players by FWAE/90 — horizontal bar chart with bootstrap CI whiskers.]**
+![Top 20 players by FWAE/90 with bootstrap 95% CI whiskers](outputs/figures/figure4_top20_leaderboard.png)
 
 ### 6.5 Case Study: Franco Vázquez
 
@@ -221,7 +221,7 @@ We split the 2015–16 season chronologically and computed FWAE/90 for each half
 | Ligue 1 | 293 | 0.676 | 0.476 | 0.446 | −0.030 |
 | Bundesliga | 244 | 0.652 | 0.434 | 0.461 | +0.027 |
 
-**[FIGURE 5: Side-by-side scatter plots — Raw foul rate H1 vs H2 (r = 0.740) and FWAE/90 H1 vs H2 (r = 0.586), N = 1,421.]**
+![Split-half consistency: raw foul rate H1 vs H2 (r = 0.740) and FWAE/90 H1 vs H2 (r = 0.586), N = 1,421](outputs/figures/figure5_split_half_scatter.png)
 
 The overall FWAE r = 0.586 confirms that situationally-adjusted foul-drawing is a repeatable individual skill. For context, shot conversion rate in soccer — commonly cited as an example of low individual repeatability — shows year-over-year correlations typically below 0.40; the r = 0.586 observed for FWAE substantially exceeds this benchmark. The correlation delta versus raw (Δ ≈ −0.15) reflects expected behavior: FWAE strips the static positional signal that inflates raw rates, and the remaining r represents individual skill surviving contextual adjustment. Team-adjustment reduces the overall correlation by a further −0.001, consistent with team effects accounting for well under 1% of FWAE variance in the ICC analysis.
 
@@ -288,6 +288,6 @@ With both checks confirming v7's original claims were sound, the actual numeric 
 
 **Open items carried over from v7:** contact email, GitHub repository URL, and `xf_explorer` dashboard URL all filled in this draft (stephenmurray22@gmail.com / https://github.com/Murray22/FWAE / https://xfexplorer.netlify.app/).
 
-**Not yet done:** Figures 1–5 need regenerating from the current run (the notebook produces them; they weren't re-exported into this draft). Table 5 (Vázquez case study) values above were recomputed from the current model.
+**Figures (same day):** Figures 4 and 5 are real, generated images (`outputs/figures/`) — Figure 4 from the same leaderboard bootstrap data behind Table 4/the CSV supplement, Figure 5 from a fresh run of the corrected team-level split-half script. Figures 1–3 (calibration curve, SHAP beeswarm, spatial heatmap) were not generated for this draft — each needs a real computation pass (calibration binning, a full SHAP run, zone-level aggregation) that wasn't worth rushing under same-day time pressure. Rather than leave bracketed placeholders, those three are now text references pointing to the exact reproduction notebook section that computes them, so a reviewer knows where to find them rather than hitting a dead end. Table 5 (Vázquez case study) values above were recomputed from the current model.
 
 **Resolved (same day):** the top-20 leaderboard-with-CIs supplementary reference (Section 6.4) now points to a real file, `outputs/supplementary/top20_leaderboard_ci.csv`, exported from the same bootstrap run behind Table 4. The receipts-vs-recoveries supplementary reference (Section 6.2) was removed rather than backed with a file — that analysis wasn't already computed and reproducing it properly was more time than a same-day submission allowed; the in-line summary in Section 6.2 stands on its own without it.
