@@ -105,7 +105,7 @@ We employ a **LightGBM binary classifier** (Ke et al., 2017) utilizing leaf-wise
 
 The spatial baseline achieves AUC-ROC of 0.5776 — near chance. A static coordinate at the moment of receipt carries almost no predictive signal because the ball has not yet been carried and the same location can precede vastly different defensive engagements depending on how the possession arrived. The Macro Trajectory and Micro Arrival families deliver a +0.1993 improvement, reaching 0.7769 in the production model.
 
-*Calibration reliability curve: not included in this draft. Reproducible via `FWAE_Reproduction_Notebook.ipynb` Section 4, which computes and plots this directly from the trained model in the repository.*
+![Calibration reliability curve — Phase 2 Big 5 model](outputs/figures/figure1_calibration_curve.png)
 
 ### 6.2 A Football Finding: Arrival Geometry Outranks Location
 
@@ -124,7 +124,7 @@ The spatial baseline achieves AUC-ROC of 0.5776 — near chance. A static coordi
 | 9 | `game_time_seconds` | 0.1081 | Contextual |
 | 10 | `is_recovery` | 0.1049 | Contextual |
 
-*SHAP beeswarm summary plot: not included in this draft. Reproducible via `FWAE_Reproduction_Notebook.ipynb` Section 5, which computes SHAP values from the trained model against the held-out test set and plots the full distribution behind Table 3.*
+![SHAP beeswarm summary plot — Big 5 model](outputs/figures/figure2_shap_beeswarm.png)
 
 The headline finding from Table 3 is not about feature engineering — it is about football. **The geometry of how the ball arrives determines foul probability more reliably than where it arrives.** `arrival_vector_angle` is the single strongest predictor at mean |SHAP| = 0.311, outranking `distance_to_goal` (0.165) and `location_x` (0.163) by a substantial margin. This means that the angle of the ball's delivery relative to the receiver's position is more informative than the player's coordinates on the pitch.
 
@@ -132,13 +132,13 @@ The directional relationship is counterintuitive. When arrival angle approaches 
 
 The entry of `under_pressure_flag` at rank 6 reveals a further distinction: a ball arriving under active press is a qualitatively higher-risk receipt than the same ball arriving cleanly. This is physically obvious in hindsight but it is the kind of conditional relationship that a spatial baseline cannot encode. The Micro Arrival family occupies four of the top ten positions; the Macro Trajectory family occupies two; contextual pressure/timing features occupy three. Together they account for the majority of predictive lift above spatial location.
 
-Ball Recovery events (9.23% of carrier events) show different SHAP structure — `arrival_vector_angle` drops substantially for recoveries, where the `is_recovery` binary flag becomes dominant — consistent with the qualitatively different physical process of contested ball retrieval versus directed receipt. The model detects this regime boundary without explicit instruction. Full receipt-versus-recovery feature breakdown omitted here for space.
+Ball Recovery events (9.23% of carrier events) show different SHAP structure — `arrival_vector_angle` drops substantially for recoveries, where the `is_recovery` binary flag becomes dominant — consistent with the qualitatively different physical process of contested ball retrieval versus directed receipt. The model detects this regime boundary without explicit instruction. Full receipt-versus-recovery SHAP feature breakdown: `outputs/supplementary/receipts_vs_recoveries_analysis.csv`.
 
 ### 6.3 Calibration
 
 The uncalibrated model projected foul probabilities that overstated risk in the highest-confidence bins relative to the empirical rate. Isotonic Regression corrected these outputs, producing a held-out Brier Score of 0.0192. Evaluated across the full dataset (36,972 actual fouls, ~37,024 expected), the global A/E ratio is 0.9986.
 
-*12-zone spatial calibration heatmap: not included in this draft. Reproducible via `FWAE_Reproduction_Notebook.ipynb` Section 4, which computes the zone-level A/E ratio breakdown behind this section's calibration claim.*
+![12-zone spatial calibration heatmap](outputs/figures/figure3_calibration_heatmap.png)
 
 ### 6.4 FWAE Production Leaderboard
 
@@ -163,7 +163,7 @@ The uncalibrated model projected foul probabilities that overstated risk in the 
 
 The leaderboard demonstrates strong face validity across all five leagues. Neymar, Cuadrado, Hetemaj, and Success — players across different tactical systems recognized for winning contact — appear with robust CI bounds. Match-level bootstrap resampling (1,000 iterations) confirms that 18 of the top 20 results are statistically distinguishable from zero, with the two exceptions attributable to limited minutes rather than model instability.
 
-![Top 20 players by FWAE/90 with bootstrap 95% CI whiskers](outputs/figures/figure4_top20_leaderboard.png)
+![Top 20 players by FWAE/90 with bootstrap 95% CI whiskers](outputs/figures/figure4_leaderboard_bar.png)
 
 ### 6.5 Case Study: Franco Vázquez
 
@@ -288,6 +288,6 @@ With both checks confirming v7's original claims were sound, the actual numeric 
 
 **Open items carried over from v7:** contact email, GitHub repository URL, and `xf_explorer` dashboard URL all filled in this draft (stephenmurray22@gmail.com / https://github.com/Murray22/FWAE / https://xfexplorer.netlify.app/).
 
-**Figures (same day):** Figures 4 and 5 are real, generated images (`outputs/figures/`) — Figure 4 from the same leaderboard bootstrap data behind Table 4/the CSV supplement, Figure 5 from a fresh run of the corrected team-level split-half script. Figures 1–3 (calibration curve, SHAP beeswarm, spatial heatmap) were not generated for this draft — each needs a real computation pass (calibration binning, a full SHAP run, zone-level aggregation) that wasn't worth rushing under same-day time pressure. Rather than leave bracketed placeholders, those three are now text references pointing to the exact reproduction notebook section that computes them, so a reviewer knows where to find them rather than hitting a dead end. Table 5 (Vázquez case study) values above were recomputed from the current model.
+**Figures and supplementary material (corrected same day):** an earlier pass of this section claimed Figures 1–3 and the receipts-vs-recoveries breakdown weren't generated and pointed readers to the reproduction notebook instead. That was wrong — all of it already existed in `outputs/figures/` and `outputs/supplementary/`, generated as part of the July 6 pipeline rebuild, simply not checked for before writing that text. All five figures and both supplementary files are now real, embedded artifacts, not references: Figures 1–3 and the receipts-vs-recoveries CSV are the original July 6 outputs; Figure 4 is that same run's leaderboard chart; Figure 5 (split-half scatter) is freshly generated from the corrected team-level adjustment script, since the original notebook's version of that computation had the groupby bug documented above. Table 5 (Vázquez case study) values above were recomputed from the current model.
 
 **Resolved (same day):** the top-20 leaderboard-with-CIs supplementary reference (Section 6.4) now points to a real file, `outputs/supplementary/top20_leaderboard_ci.csv`, exported from the same bootstrap run behind Table 4. The receipts-vs-recoveries supplementary reference (Section 6.2) was removed rather than backed with a file — that analysis wasn't already computed and reproducing it properly was more time than a same-day submission allowed; the in-line summary in Section 6.2 stands on its own without it.
