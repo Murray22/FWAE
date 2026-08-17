@@ -1,0 +1,21 @@
+rank,player,team,league,actual_fouls_won,expected_xf,fwae_residual,minutes,fwae_per90,ci_lower,ci_upper,ci_includes_zero
+1,Franco Damián Vázquez,Palermo,Serie A,201,90.866195,110.133805,3250.233333,3.049640,2.221721,3.836374,False
+2,Neymar,Barcelona,La Liga,153,66.701712,86.298288,3092.733333,2.511321,1.967485,3.017703,False
+3,Ronaldo Pompeu da Silva,Empoli,Serie A,9,2.882657,6.117343,230.600000,2.387515,1.489502,3.493903,False
+4,Charly Musonda Junior,Real Betis,La Liga,53,19.372211,33.627789,1384.316667,2.186278,1.139531,3.432006,False
+5,Daniel Arnaud N'Di,Sporting Gijón,La Liga,41,16.943625,24.056375,1083.483333,1.998253,0.934977,3.181184,False
+6,Juan Guillermo Cuadrado Bello,Juventus,Serie A,79,29.269241,49.730759,2491.033333,1.796752,1.239567,2.361550,False
+7,Enrique Sola Clemente,Athletic Club,La Liga,8,1.322990,6.677010,338.433333,1.775626,-0.069483,8.880573,True
+8,Perparim Hetemaj,Chievo,Serie A,86,39.634944,46.365056,2425.883333,1.720138,0.983952,2.555125,False
+9,Juan Emmanuel Culio,Las Palmas,La Liga,29,10.544177,18.455823,1004.616667,1.653391,0.533617,2.915892,False
+10,Isaac Ajayi Success,Granada,La Liga,91,45.343436,45.656564,2519.683333,1.630797,0.964085,2.356253,False
+11,Diego Ángel Capel Trinidad,Genoa,Serie A,46,15.152710,30.847290,1752.900000,1.583807,0.672821,2.676455,False
+12,Andrea Belotti,Torino,Serie A,93,41.923251,51.076749,2929.933333,1.568946,0.984585,2.149898,False
+13,Alexandre Rodrigues da Silva,Chelsea,Premier League,4,1.460869,2.539131,150.400000,1.519427,0.876381,2.460993,False
+14,Wilfried Zaha,Crystal Palace,Premier League,87,40.126891,46.873109,2783.600000,1.515512,0.952219,2.082382,False
+15,Oussama Tannane,Saint-Étienne,Ligue 1,21,9.802119,11.197881,665.483333,1.514402,-0.120306,3.679779,True
+16,Gilles Sunu,Angers,Ligue 1,75,35.276351,39.723649,2380.650000,1.501745,0.805708,2.314220,False
+17,Jhon Andrés Córdoba Copete,FSV Mainz 05,Bundesliga,69,36.474965,32.525035,1985.416667,1.474377,0.684223,2.438237,False
+18,Pedro Pablo Hernández,Celta Vigo,La Liga,85,43.346824,41.653176,2635.166667,1.422599,0.920494,1.935144,False
+19,Noah-Joel Sarenren-Bazee,Hannover 96,Bundesliga,11,5.077617,5.922383,376.250000,1.416650,0.148852,2.331481,False
+20,Daniel Ceballos Fernández,Real Betis,La Liga,81,38.904972,42.095028,2790.800000,1.357515,0.769521,1.954619,False

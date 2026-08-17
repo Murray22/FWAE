@@ -132,7 +132,7 @@ The directional relationship is counterintuitive. When arrival angle approaches 
 
 The entry of `under_pressure_flag` at rank 6 reveals a further distinction: a ball arriving under active press is a qualitatively higher-risk receipt than the same ball arriving cleanly. This is physically obvious in hindsight but it is the kind of conditional relationship that a spatial baseline cannot encode. The Micro Arrival family occupies four of the top ten positions; the Macro Trajectory family occupies two; contextual pressure/timing features occupy three. Together they account for the majority of predictive lift above spatial location.
 
-Ball Recovery events (9.23% of carrier events) show different SHAP structure — `arrival_vector_angle` drops substantially for recoveries, where the `is_recovery` binary flag becomes dominant — consistent with the qualitatively different physical process of contested ball retrieval versus directed receipt. The model detects this regime boundary without explicit instruction. Full analysis of receipt versus recovery feature behavior is available in supplementary material.
+Ball Recovery events (9.23% of carrier events) show different SHAP structure — `arrival_vector_angle` drops substantially for recoveries, where the `is_recovery` binary flag becomes dominant — consistent with the qualitatively different physical process of contested ball retrieval versus directed receipt. The model detects this regime boundary without explicit instruction. Full receipt-versus-recovery feature breakdown omitted here for space.
 
 ### 6.3 Calibration
 
@@ -159,7 +159,7 @@ The uncalibrated model projected foul probabilities that overstated risk in the 
 
 *† Fewer than 500 minutes played; estimates carry greater uncertainty.*  
 *\* CI includes zero; not statistically distinguishable from baseline at this sample size.*  
-*Full top-20 leaderboard with bootstrap CIs in supplementary material. 18 of 20 players have lower CI bounds above zero.*
+*Full top-20 leaderboard with bootstrap CIs: `fwae_cmsac_2026/outputs/supplementary/top20_leaderboard_ci.csv`. 18 of 20 players have lower CI bounds above zero.*
 
 The leaderboard demonstrates strong face validity across all five leagues. Neymar, Cuadrado, Hetemaj, and Success — players across different tactical systems recognized for winning contact — appear with robust CI bounds. Match-level bootstrap resampling (1,000 iterations) confirms that 18 of the top 20 results are statistically distinguishable from zero, with the two exceptions attributable to limited minutes rather than model instability.
 
@@ -288,4 +288,6 @@ With both checks confirming v7's original claims were sound, the actual numeric 
 
 **Open items carried over from v7:** contact email, GitHub repository URL, and `xf_explorer` dashboard URL all filled in this draft (stephenmurray22@gmail.com / https://github.com/Murray22/FWAE / https://xfexplorer.netlify.app/).
 
-**Not yet done:** Figures 1–5 need regenerating from the current run (the notebook produces them; they weren't re-exported into this draft). Table 5 (Vázquez case study) values above were recomputed from the current model; supplementary material (18/20 full leaderboard, receipts-vs-recoveries breakdown) has not yet been re-exported to match.
+**Not yet done:** Figures 1–5 need regenerating from the current run (the notebook produces them; they weren't re-exported into this draft). Table 5 (Vázquez case study) values above were recomputed from the current model.
+
+**Resolved (same day):** the top-20 leaderboard-with-CIs supplementary reference (Section 6.4) now points to a real file, `outputs/supplementary/top20_leaderboard_ci.csv`, exported from the same bootstrap run behind Table 4. The receipts-vs-recoveries supplementary reference (Section 6.2) was removed rather than backed with a file — that analysis wasn't already computed and reproducing it properly was more time than a same-day submission allowed; the in-line summary in Section 6.2 stands on its own without it.
